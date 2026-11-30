@@ -46,7 +46,6 @@ public abstract class PickableBase : NetworkBehaviour, IInteractable
     }
 
     protected abstract void OnPickedUp();
-    
 
     public void ToggleSelection(bool isSelected)
     {

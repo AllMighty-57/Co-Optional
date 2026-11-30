@@ -11,6 +11,9 @@ public class GameManager : NetworkBehaviour
     private GameObject m_playerPrefab;
 
     [SerializeField]
+    private GameObject m_playerHeadPrefab;
+
+    [SerializeField]
     private EndGoalReached m_endGoal1;
     [SerializeField]
     private EndGoalReached m_endGoal2;
@@ -25,8 +28,8 @@ public class GameManager : NetworkBehaviour
     private Transform m_permButtonSpawn;
 
     private bool m_winTriggered; 
-    private bool potentialSoftlock;
-    
+    private bool potentialSoftlock1;
+
 
     override public void OnNetworkSpawn()
     {
@@ -38,22 +41,34 @@ public class GameManager : NetworkBehaviour
 
         m_endGoal1.OnGoalStateChanged += CheckWinCondition;
         m_endGoal2.OnGoalStateChanged += CheckWinCondition;
-        HasFallenOff.OnFellStateChanged += AntiSoftlockProtocol;
+        HasFallenOff.OnFellStateChanged += AntiSoftlockProtocolV1;
+        HasFallenOff.OnHeadFellStateChanged += AntiSoftlockProtocolV2;
 
     } 
 
-    private void AntiSoftlockProtocol()
+    private void AntiSoftlockProtocolV1()
     { 
-        if (!IsServer || potentialSoftlock) 
+        if (!IsServer || potentialSoftlock1) 
             return;
         
         if (HasFallenOff.HasFallen)
         {
-            potentialSoftlock = true;
+            potentialSoftlock1 = true;
             m_permButton.transform.SetPositionAndRotation(
                 m_permButtonSpawn.position,
                 m_permButtonSpawn.rotation
             );
+        }
+    }
+    private void AntiSoftlockProtocolV2()
+    {
+        if (!IsServer)
+            return;
+
+        if (HasFallenOff.HasFallen)
+        {
+            // move head to spawn point
+
         }
     }
 
@@ -90,7 +105,8 @@ public class GameManager : NetworkBehaviour
 
             m_endGoal1.OnGoalStateChanged -= CheckWinCondition;
             m_endGoal2.OnGoalStateChanged -= CheckWinCondition;
-            HasFallenOff.OnFellStateChanged -= AntiSoftlockProtocol;
+            HasFallenOff.OnFellStateChanged -= AntiSoftlockProtocolV1;
+            HasFallenOff.OnHeadFellStateChanged -= AntiSoftlockProtocolV2;
 
         }
 
@@ -103,5 +119,12 @@ public class GameManager : NetworkBehaviour
             return;
         GameObject player = Instantiate(m_playerPrefab);
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientID, true);
+    }
+
+    private void SpawnHead()
+    {
+        //Invoke once player dies
+        GameObject head = Instantiate(m_playerHeadPrefab);
+        head.GetComponent<NetworkObject>().Spawn(true);
     }
 }

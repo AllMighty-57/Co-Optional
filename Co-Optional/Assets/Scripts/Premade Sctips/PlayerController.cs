@@ -19,7 +19,7 @@ public class PlayerController : NetworkBehaviour
 
     private bool m_isInteracting, m_isChopping;
     [SerializeField]
-    private GameObject m_axeModel, m_pickaxeModel, m_woodModel, m_stoneModel, m_crateModel;
+    private GameObject m_axeModel, m_pickaxeModel, m_playerHead, m_crateModel;
 
 
     private NetworkVariable<ulong> m_heldNetworkObjectId = new(ulong.MaxValue);
@@ -113,9 +113,8 @@ public class PlayerController : NetworkBehaviour
     private void HandleHeldItemChanged(ObjectType previousValue, ObjectType newValue)
     {
         m_axeModel.SetActive(newValue == ObjectType.Axe);
-        m_pickaxeModel.SetActive(newValue == ObjectType.PickAxe);
-        m_woodModel.SetActive(newValue == ObjectType.Wood);
-        m_stoneModel.SetActive(newValue == ObjectType.Stone); 
+        m_pickaxeModel.SetActive(newValue == ObjectType.PickAxe); 
+        m_playerHead.SetActive(newValue == ObjectType.PlayerHead);
         m_crateModel.SetActive(newValue == ObjectType.Crate);
     }
     private void HandleAnimationDone()

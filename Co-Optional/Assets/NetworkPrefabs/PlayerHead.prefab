@@ -305,4 +305,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallenOff
   m_object: {fileID: 2002780401382351680}
+  PlayerHead: 1
   HasFallen: 0

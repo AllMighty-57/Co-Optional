@@ -1300,6 +1300,83 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8df51bef74f96b4c8b1bd70fbb5f3d3, type: 3}
+--- !u!1001 &888905459
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 634843794983841218, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 634843794983841218, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1127520840
+      objectReference: {fileID: 0}
+    - target: {fileID: 634843794983841218, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 634843794983841218, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3383347506
+      objectReference: {fileID: 0}
+    - target: {fileID: 1833622880825705769, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: PlayerHead
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2002780401382351680, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_Name
+      value: PlayerHead
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.365824
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.17010988
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.8325677
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8308737993635808209, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
 --- !u!23 &894803255 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 5847011692019661725, guid: 5b5436c1bb55d7c47994fad428657b42, type: 3}
@@ -2255,6 +2332,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   ShowTopMostFoldoutHeaderGroup: 1
   m_playerPrefab: {fileID: 1855797244298458106, guid: 24e075b32f01fa74eae0fe6c15ccb589, type: 3}
+  m_playerHeadPrefab: {fileID: 2002780401382351680, guid: bab65a6017c090b4da6cb2239b38d033, type: 3}
   m_endGoal1: {fileID: 735796670}
   m_endGoal2: {fileID: 771884226}
   HasFallenOff: {fileID: 200204463}
@@ -2355,3 +2433,4 @@ SceneRoots:
   - {fileID: 2028501804}
   - {fileID: 237674453}
   - {fileID: 200204462}
+  - {fileID: 888905459}
