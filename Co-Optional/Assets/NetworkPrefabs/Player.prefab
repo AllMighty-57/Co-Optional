@@ -259,6 +259,10 @@ MonoBehaviour:
   m_pickaxeModel: {fileID: 6563576588607738715}
   m_playerHead: {fileID: 8949383527165682033}
   m_crateModel: {fileID: 8609342898827352313}
+  m_fallenOff: {fileID: 6799742885163071854}
+  m_cameraFollow: {fileID: 6104520908942253826}
+  m_playerBodyVisual: {fileID: 1709112189288428314}
+  m_headDropPoint: {fileID: 0}
 --- !u!114 &6104520908942253826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,9 +276,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   ShowTopMostFoldoutHeaderGroup: 1
-  mouseSensitivity: 0.5
-  minPitch: -30
-  maxPitch: 70
+  mouseSensitivity: 1.5
+  minPitch: -25
+  maxPitch: 30
   lookTargetOffset: {x: 0, y: 1, z: 0}
 --- !u!114 &6799742885163071854
 MonoBehaviour:
@@ -288,9 +292,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce5ac12bdc8a6234380064e6ccaccccf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallenOff
-  m_object: {fileID: 1855797244298458106}
-  PlayerHead: 0
-  HasFallen: 0
+  ShowTopMostFoldoutHeaderGroup: 1
+  objectToWatch: {fileID: 2084376289498346152}
+  fallHeight: -35
 --- !u!1 &2275305539792632927
 GameObject:
   m_ObjectHideFlags: 0

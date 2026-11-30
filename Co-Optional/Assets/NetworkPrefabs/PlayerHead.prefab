@@ -118,7 +118,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7967096271162679670, guid: 917b8ee0c2c9bf84385515b6fd3723be, type: 3}
 --- !u!114 &-6839073428371113997
@@ -289,7 +289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickableTool
   ShowTopMostFoldoutHeaderGroup: 1
   m_outline: {fileID: -6839073428371113997}
-  m_objectType: 0
+  m_objectType: 3
   m_componentController: {fileID: -2228524511033932094}
   m_rigidbody: {fileID: 4885576753570218352}
 --- !u!114 &1833622880825705769
@@ -304,6 +304,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce5ac12bdc8a6234380064e6ccaccccf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallenOff
-  m_object: {fileID: 2002780401382351680}
-  PlayerHead: 1
-  HasFallen: 0
+  ShowTopMostFoldoutHeaderGroup: 1
+  objectToWatch: {fileID: 8308737993635808209}
+  fallHeight: -35

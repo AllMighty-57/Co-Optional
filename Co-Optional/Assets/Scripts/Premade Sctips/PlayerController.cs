@@ -130,7 +130,7 @@ public class PlayerController : NetworkBehaviour
                 ? m_headDropPoint.position
                 : transform.position + Vector3.up;
 
-            gameManager.SpawnHead(headPosition);
+            gameManager.SpawnHead();
         }
     }
 
@@ -171,13 +171,6 @@ public class PlayerController : NetworkBehaviour
         return null;
     }
 
-    [Rpc(SendTo.Server)]
-    private void RequestResourceNodeInteractionServerRpc(ulong networkObjectId)
-    {
-        if (!NetworkManager.SpawnManager.SpawnedObjects
-               .TryGetValue(networkObjectId, out NetworkObject target))
-            return;
-    }
 
     private void HandleItemOnJoin()
     {
@@ -186,6 +179,7 @@ public class PlayerController : NetworkBehaviour
             HandleHeldItemChanged(ObjectType.None, m_heldObjectType.Value);
         }
     }
+
     private void HandleHeldItemChanged(ObjectType previousValue, ObjectType newValue)
     {
         m_axeModel.SetActive(newValue == ObjectType.Axe);
@@ -193,11 +187,13 @@ public class PlayerController : NetworkBehaviour
         m_playerHead.SetActive(newValue == ObjectType.PlayerHead);
         m_crateModel.SetActive(newValue == ObjectType.Crate);
     }
+
     private void HandleAnimationDone()
     {
         m_isInteracting = false;
         m_isChopping = false;
     }
+
     private void HandleInteractAction()
     {
         if(m_interactionDetector.ClosestInteractable is PickableBase)
@@ -206,16 +202,7 @@ public class PlayerController : NetworkBehaviour
                 m_interactionDetector.ClosestInteractable.NetworkObject.NetworkObjectId);
         }
     }
-    
-    [Rpc(SendTo.Server)]
-    private void RequestGiveItemServerRpc(ulong networkObjectId)
-    {
-        if (!NetworkManager.SpawnManager.SpawnedObjects
-            .TryGetValue(networkObjectId, out NetworkObject target))
-        {
-            return;
-        }
-    }
+
 
     [Rpc(SendTo.Server)]
     private void RequestPickUpServerRpc(ulong networkObjectId)
@@ -257,7 +244,8 @@ public class PlayerController : NetworkBehaviour
             return;
         }
 
-        if (m_heldObjectType.Value is ObjectType.Axe or ObjectType.PickAxe or ObjectType.Crate)
+        if (m_heldObjectType.Value is ObjectType.Axe or ObjectType.PickAxe 
+                or ObjectType.Crate or ObjectType.PlayerHead)
         {
             if (NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(
                 m_heldNetworkObjectId.Value, out NetworkObject target))

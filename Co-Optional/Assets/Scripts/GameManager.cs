@@ -12,6 +12,8 @@ public class GameManager : NetworkBehaviour
 
     [SerializeField]
     private GameObject m_playerHeadPrefab;
+    [SerializeField]
+    private Transform m_headSpawnPoint;
 
     [SerializeField]
     private EndGoalReached m_endGoal1;
@@ -20,6 +22,7 @@ public class GameManager : NetworkBehaviour
 
     [SerializeField]
     private FallenOff HasFallenOff;
+
 
     [SerializeField]
     private GameObject m_permButton;
@@ -92,8 +95,6 @@ public class GameManager : NetworkBehaviour
 
             m_endGoal1.OnGoalStateChanged -= CheckWinCondition;
             m_endGoal2.OnGoalStateChanged -= CheckWinCondition;
-            HasFallenOff.OnFellStateChanged -= AntiSoftlockProtocolV1;
-            HasFallenOff.OnHeadFellStateChanged -= AntiSoftlockProtocolV2;
 
         }
 
@@ -108,15 +109,21 @@ public class GameManager : NetworkBehaviour
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientID, true);
     }
 
-    private void SpawnHead(Vector3 spawnPosition)
+    public void SpawnHead()
     {
         if (!IsServer || m_playerHeadPrefab == null)
             return;
 
+        if (m_headSpawnPoint == null)
+        {
+            Debug.LogError("Head spawn point has not been assigned.");
+            return;
+        }
+
         GameObject head = Instantiate(
             m_playerHeadPrefab,
-            spawnPosition,
-            Quaternion.identity
+            m_headSpawnPoint.position,
+            m_headSpawnPoint.rotation
         );
 
         NetworkObject networkObject =

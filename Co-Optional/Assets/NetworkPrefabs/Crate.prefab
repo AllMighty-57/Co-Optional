@@ -559,7 +559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickableTool
   ShowTopMostFoldoutHeaderGroup: 1
   m_outline: {fileID: 4948312187332645356}
-  m_objectType: 5
+  m_objectType: 4
   m_componentController: {fileID: 5078954791202937250}
   m_rigidbody: {fileID: 871588983620114752}
 --- !u!114 &7252129917488248080
@@ -574,8 +574,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce5ac12bdc8a6234380064e6ccaccccf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallenOff
-  m_object: {fileID: 2629982952932842826}
-  HasFallen: 0
+  ShowTopMostFoldoutHeaderGroup: 1
+  objectToWatch: {fileID: 8125707912285669380}
+  fallHeight: -35
 --- !u!1 &3583969124467646856
 GameObject:
   m_ObjectHideFlags: 0
