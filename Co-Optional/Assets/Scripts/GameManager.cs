@@ -41,16 +41,14 @@ public class GameManager : NetworkBehaviour
 
         m_endGoal1.OnGoalStateChanged += CheckWinCondition;
         m_endGoal2.OnGoalStateChanged += CheckWinCondition;
-        HasFallenOff.OnFellStateChanged += AntiSoftlockProtocolV1;
-        HasFallenOff.OnHeadFellStateChanged += AntiSoftlockProtocolV2;
 
-    } 
+    }
 
     private void AntiSoftlockProtocolV1()
-    { 
-        if (!IsServer || potentialSoftlock1) 
+    {
+        if (!IsServer || potentialSoftlock1)
             return;
-        
+
         if (HasFallenOff.HasFallen)
         {
             potentialSoftlock1 = true;
@@ -58,17 +56,6 @@ public class GameManager : NetworkBehaviour
                 m_permButtonSpawn.position,
                 m_permButtonSpawn.rotation
             );
-        }
-    }
-    private void AntiSoftlockProtocolV2()
-    {
-        if (!IsServer)
-            return;
-
-        if (HasFallenOff.HasFallen)
-        {
-            // move head to spawn point
-
         }
     }
 
@@ -121,10 +108,27 @@ public class GameManager : NetworkBehaviour
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientID, true);
     }
 
-    private void SpawnHead()
+    private void SpawnHead(Vector3 spawnPosition)
     {
-        //Invoke once player dies
-        GameObject head = Instantiate(m_playerHeadPrefab);
-        head.GetComponent<NetworkObject>().Spawn(true);
+        if (!IsServer || m_playerHeadPrefab == null)
+            return;
+
+        GameObject head = Instantiate(
+            m_playerHeadPrefab,
+            spawnPosition,
+            Quaternion.identity
+        );
+
+        NetworkObject networkObject =
+            head.GetComponent<NetworkObject>();
+
+        if (networkObject == null)
+        {
+            Debug.LogError("The player head prefab needs a NetworkObject.");
+            Destroy(head);
+            return;
+        }
+
+        networkObject.Spawn(true);
     }
 }

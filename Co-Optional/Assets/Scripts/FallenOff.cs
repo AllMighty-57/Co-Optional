@@ -1,42 +1,31 @@
 using System;
+using Unity.Netcode;
 using UnityEngine;
 
-public class FallenOff : MonoBehaviour
+public class FallenOff : NetworkBehaviour
 {
-    [SerializeField]
-    private GameObject m_object;
-    private Rigidbody m_objectRb;
-    
-    [SerializeField]
-    private bool PlayerHead;
+    [SerializeField] private Transform objectToWatch;
+    [SerializeField] private float fallHeight = -35f;
 
-    public bool HasFallen;
-    public event Action OnFellStateChanged;
-    public event Action OnHeadFellStateChanged;
+    public bool HasFallen { get; private set; }
+    public event Action OnFallen;
 
-    private void Start()
+    private void Awake()
     {
-        m_objectRb = m_object.GetComponent<Rigidbody>(); 
-        if (CompareTag("Player"))
-        {
-            PlayerHead = true;
-        }
+        if (objectToWatch == null)
+            objectToWatch = transform;
     }
 
     private void Update()
     {
-        if (m_object.transform.position.y <= -35)
+        // Only the server decides when a player has died.
+        if (!IsServer || HasFallen)
+            return;
+
+        if (objectToWatch.position.y <= fallHeight)
         {
             HasFallen = true;
-            if (PlayerHead)
-            {
-                OnHeadFellStateChanged?.Invoke();
-            }
-            else 
-            {
-                OnFellStateChanged?.Invoke();
-            }
-            
+            OnFallen?.Invoke();
         }
     }
 }

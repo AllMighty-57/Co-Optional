@@ -10,6 +10,7 @@ public class CameraFollow : NetworkBehaviour
     [SerializeField] private Vector3 lookTargetOffset = new Vector3(0f, 1f, 0f);
 
     private Camera m_camera;
+    private Transform m_followTarget;
     private Vector3 m_cameraOffset;
     private Vector3 m_originPosition;
     private Quaternion m_originRotation;
@@ -28,6 +29,7 @@ public class CameraFollow : NetworkBehaviour
             Debug.LogError("No camera tagged MainCamera was found.");
             return;
         }
+        m_followTarget = transform;
 
         m_originPosition = m_camera.transform.position;
         m_originRotation = m_camera.transform.rotation;
@@ -56,7 +58,7 @@ public class CameraFollow : NetworkBehaviour
     
     private void LateUpdate()
     {
-        if (!IsOwner || m_camera == null)
+        if (!IsOwner || m_camera == null || m_followTarget == null)
             return;
 
         float mouseX = Input.GetAxis("Mouse X");
@@ -69,9 +71,10 @@ public class CameraFollow : NetworkBehaviour
         Quaternion cameraRotation = Quaternion.Euler(pitch, yaw, 0f);
 
         m_camera.transform.position =
-            transform.position + cameraRotation * m_cameraOffset;
+        m_followTarget.position + cameraRotation * m_cameraOffset;
 
-        Vector3 lookTarget = transform.position + lookTargetOffset;
+        Vector3 lookTarget =
+            m_followTarget.position + lookTargetOffset;
 
         m_camera.transform.LookAt(lookTarget);
 
@@ -81,7 +84,14 @@ public class CameraFollow : NetworkBehaviour
             Cursor.visible = true;
         }
     }
-    
+    public void BeginSpectating(Transform target)
+    {
+        if (!IsOwner || target == null)
+            return;
+
+        m_followTarget = target;
+    }
+
     override public void OnNetworkDespawn()
     {
         if (IsOwner && m_camera != null)
