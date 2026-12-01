@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using System.Collections;
 
 public class CameraFollow : NetworkBehaviour
 {
@@ -17,6 +18,12 @@ public class CameraFollow : NetworkBehaviour
 
     private float yaw;
     private float pitch;
+
+    [SerializeField] private float shakeDuration = 0.4f;
+    [SerializeField] private float shakeMagnitude = 0.2f;
+
+    private Vector3 m_shakeOffset;
+    private Coroutine m_shakeCoroutine;
 
     override public void OnNetworkSpawn()
     {
@@ -54,8 +61,39 @@ public class CameraFollow : NetworkBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-    } 
-    
+    }
+
+    public void ShakeCamera()
+    {
+        if (!IsOwner)
+            return;
+
+        if (m_shakeCoroutine != null)
+            StopCoroutine(m_shakeCoroutine);
+
+        m_shakeCoroutine = StartCoroutine(CameraShakeRoutine());
+    }
+
+    private IEnumerator CameraShakeRoutine()
+    {
+        float elapsed = 0f;
+
+        while (elapsed < shakeDuration)
+        {
+            float strength =
+                Mathf.Lerp(shakeMagnitude, 0f, elapsed / shakeDuration);
+
+            m_shakeOffset =
+                Random.insideUnitSphere * strength;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        m_shakeOffset = Vector3.zero;
+        m_shakeCoroutine = null;
+    }
+
     private void LateUpdate()
     {
         if (!IsOwner || m_camera == null || m_followTarget == null)
@@ -71,7 +109,9 @@ public class CameraFollow : NetworkBehaviour
         Quaternion cameraRotation = Quaternion.Euler(pitch, yaw, 0f);
 
         m_camera.transform.position =
-        m_followTarget.position + cameraRotation * m_cameraOffset;
+            m_followTarget.position
+            + cameraRotation * m_cameraOffset
+            + m_shakeOffset;
 
         Vector3 lookTarget =
             m_followTarget.position + lookTargetOffset;

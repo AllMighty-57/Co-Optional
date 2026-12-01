@@ -26,8 +26,7 @@ public class PlayerController : NetworkBehaviour
     private CameraFollow m_cameraFollow;
     [SerializeField] 
     private GameObject m_playerBodyVisual;
-    [SerializeField] 
-    private Transform m_headDropPoint;
+    
 
     private NetworkVariable<bool> m_isDead = new(false);
 
@@ -126,12 +125,33 @@ public class PlayerController : NetworkBehaviour
 
         if (gameManager != null)
         {
-            Vector3 headPosition = m_headDropPoint != null
-                ? m_headDropPoint.position
-                : transform.position + Vector3.up;
-
             gameManager.SpawnHead();
         }
+
+        TriggerDeathCameraShakeClientRpc(OwnerClientId);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void TriggerDeathCameraShakeClientRpc(ulong deadClientId)
+    {
+        ulong localClientId =
+            NetworkManager.Singleton.LocalClientId;
+
+        // Do not shake the camera of the player who died.
+        if (localClientId == deadClientId)
+            return;
+
+        NetworkObject localPlayer =
+            NetworkManager.Singleton.LocalClient.PlayerObject;
+
+        if (localPlayer == null)
+            return;
+
+        CameraFollow localCamera =
+            localPlayer.GetComponent<CameraFollow>();
+
+        if (localCamera != null)
+            localCamera.ShakeCamera();
     }
 
     private void HandleDeathStateChanged(bool previousValue, bool isDead)

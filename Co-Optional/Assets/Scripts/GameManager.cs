@@ -76,6 +76,10 @@ public class GameManager : NetworkBehaviour
                 LoadSceneMode.Single);
         }
     }
+    private void Update()
+    {
+        AntiSoftlockProtocolV1();
+    }
 
     private void HandleSceneLoadCompleted(string sceneName, 
         LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
