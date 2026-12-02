@@ -1,9 +1,10 @@
-using UnityEngine;
-using Unity.Netcode;
 using System;
-using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using System.IO;
+using Unity.Netcode;
 using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : NetworkBehaviour
 {
@@ -69,10 +70,24 @@ public class GameManager : NetworkBehaviour
 
         if (m_endGoal1.IsGoalReached && m_endGoal2.IsGoalReached)
         {
+            int nextSceneBuildIndex =
+                SceneManager.GetActiveScene().buildIndex + 1;
+
+            if (nextSceneBuildIndex >= SceneManager.sceneCountInBuildSettings)
+            {
+                Debug.LogError(
+                    "No next scene is available. Add the next scene to Build Settings.");
+                return;
+            }
+
             m_winTriggered = true;
 
+            string nextScenePath =
+                SceneUtility.GetScenePathByBuildIndex(nextSceneBuildIndex);
+            string nextSceneName = Path.GetFileNameWithoutExtension(nextScenePath);
+
             NetworkManager.SceneManager.LoadScene(
-                SceneManager.GetActiveScene().name,
+                nextSceneName,
                 LoadSceneMode.Single);
         }
     }
