@@ -5,7 +5,7 @@ using UnityEngine;
 public class FallenOff : NetworkBehaviour
 {
     [SerializeField] private Transform objectToWatch;
-    [SerializeField] private float fallHeight = -35f;
+    [SerializeField] private float fallHeight = -15f;
 
     public bool HasFallen { get; private set; }
     public event Action OnFallen;

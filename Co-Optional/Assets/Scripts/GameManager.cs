@@ -1,9 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 public class GameManager : NetworkBehaviour
@@ -31,13 +33,62 @@ public class GameManager : NetworkBehaviour
     [SerializeField]
     private Transform m_permButtonSpawn;
 
-    private bool m_winTriggered; 
-    private bool potentialSoftlock1;
+    [Header("Lose Screen")]
+    [SerializeField]
+    private GameObject m_loseScreen;
+
+    [Header("Grayscale Renderer Feature")]
+    [SerializeField]
+    private UniversalRendererData m_rendererData;
+
+    [SerializeField]
+    private string m_grayscaleFeatureName = "Grayscale Full Screen Pass";
+
+    private ScriptableRendererFeature m_grayscaleFeature;
+
+    [SerializeField]
+    private float m_restartDelay = 2f;
+
+    private bool m_winTriggered;
+    private bool m_loseTriggered;
+    private bool potentialSoftlock;
+    private readonly HashSet<ulong> m_deadPlayers = new();
+
+    private void FindGrayscaleFeature()
+    {
+        if (m_rendererData == null)
+        {
+            Debug.LogError("Renderer Data has not been assigned.");
+            return;
+        }
+
+        foreach (ScriptableRendererFeature feature in m_rendererData.rendererFeatures)
+        {
+            if (feature != null && feature.name == m_grayscaleFeatureName)
+            {
+                m_grayscaleFeature = feature;
+                m_grayscaleFeature.SetActive(false);
+                return;
+            }
+        }
+
+        Debug.LogError(
+            $"Could not find renderer feature named '{m_grayscaleFeatureName}'.");
+    }
 
 
     override public void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
+
+        FindGrayscaleFeature();
+
+        if (m_grayscaleFeature != null)
+            m_grayscaleFeature.SetActive(false);
+
+        if (m_loseScreen != null)
+            m_loseScreen.SetActive(false);
+
         if (!IsServer)
             return;
         NetworkManager.OnClientConnectedCallback += SpawnPlayer;
@@ -50,12 +101,12 @@ public class GameManager : NetworkBehaviour
 
     private void AntiSoftlockProtocolV1()
     {
-        if (!IsServer || potentialSoftlock1)
+        if (!IsServer || potentialSoftlock)
             return;
 
         if (HasFallenOff.HasFallen)
         {
-            potentialSoftlock1 = true;
+            potentialSoftlock = true;
             m_permButton.transform.SetPositionAndRotation(
                 m_permButtonSpawn.position,
                 m_permButtonSpawn.rotation
@@ -90,10 +141,61 @@ public class GameManager : NetworkBehaviour
                 nextSceneName,
                 LoadSceneMode.Single);
         }
+    } 
+    private void CheckAlive()
+    {
+        if (!IsServer || m_loseTriggered || NetworkManager.ConnectedClientsList.Count < 2)
+            return;
+
+        foreach (ulong clientId in NetworkManager.ConnectedClientsIds)
+        {
+            if (!m_deadPlayers.Contains(clientId))
+                return;
+        }
+
+        m_loseTriggered = true;
+        ShowLoseScreenClientRpc();
+        StartCoroutine(RestartLevelAfterDelay());
+
     }
+
+    // Call this when a player dies. The calling client's ID is used automatically.
+    [ServerRpc(RequireOwnership = false)]
+    public void ReportPlayerDeathServerRpc(ServerRpcParams rpcParams = default)
+    {
+        m_deadPlayers.Add(rpcParams.Receive.SenderClientId);
+    }
+
+    // Call this if a player is revived before the level restarts.
+    [ServerRpc(RequireOwnership = false)]
+    public void ReportPlayerRevivedServerRpc(ServerRpcParams rpcParams = default)
+    {
+        m_deadPlayers.Remove(rpcParams.Receive.SenderClientId);
+    }
+
+    [ClientRpc]
+    private void ShowLoseScreenClientRpc()
+    {
+        if (m_grayscaleFeature != null)
+            m_grayscaleFeature.SetActive(true);
+
+        if (m_loseScreen != null)
+            m_loseScreen.SetActive(true);
+    }
+
+    private IEnumerator RestartLevelAfterDelay()
+    {
+        yield return new WaitForSeconds(m_restartDelay);
+
+        NetworkManager.SceneManager.LoadScene(
+            SceneManager.GetActiveScene().name,
+            LoadSceneMode.Single);
+    }
+
     private void Update()
     {
         AntiSoftlockProtocolV1();
+        CheckAlive();
     }
 
     private void HandleSceneLoadCompleted(string sceneName, 

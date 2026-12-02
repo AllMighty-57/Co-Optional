@@ -126,6 +126,7 @@ public class PlayerController : NetworkBehaviour
         if (gameManager != null)
         {
             gameManager.SpawnHead();
+            gameManager.ReportPlayerDeathServerRpc();
         }
 
         TriggerDeathCameraShakeClientRpc(OwnerClientId);
