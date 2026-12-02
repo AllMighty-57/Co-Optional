@@ -26,6 +26,9 @@ public class GameManager : NetworkBehaviour
     [SerializeField]
     private FallenOff HasFallenOff;
 
+    [SerializeField]
+    private Transform m_overviewCameraPoint;
+
 
     [SerializeField]
     private GameObject m_permButton;
@@ -154,28 +157,39 @@ public class GameManager : NetworkBehaviour
         }
 
         m_loseTriggered = true;
-        ShowLoseScreenClientRpc();
+        BeginLoseSequenceClientRpc();
         StartCoroutine(RestartLevelAfterDelay());
 
     }
 
-    // Call this when a player dies. The calling client's ID is used automatically.
-    [ServerRpc(RequireOwnership = false)]
-    public void ReportPlayerDeathServerRpc(ServerRpcParams rpcParams = default)
+    public void RegisterPlayerDeath(ulong clientId)
     {
-        m_deadPlayers.Add(rpcParams.Receive.SenderClientId);
+        if (!IsServer)
+            return;
+
+        if (!m_deadPlayers.Add(clientId))
+            return;
     }
 
-    // Call this if a player is revived before the level restarts.
-    [ServerRpc(RequireOwnership = false)]
-    public void ReportPlayerRevivedServerRpc(ServerRpcParams rpcParams = default)
+    [Rpc(SendTo.Everyone)]
+    private void BeginLoseSequenceClientRpc()
     {
-        m_deadPlayers.Remove(rpcParams.Receive.SenderClientId);
-    }
+        NetworkObject localPlayer =
+            NetworkManager.Singleton.LocalClient.PlayerObject;
 
-    [ClientRpc]
-    private void ShowLoseScreenClientRpc()
-    {
+        if (localPlayer != null && m_overviewCameraPoint != null)
+        {
+            CameraFollow cameraFollow =
+                localPlayer.GetComponent<CameraFollow>();
+
+            if (cameraFollow != null)
+            {
+                cameraFollow.SwitchToOverviewCamera(
+                    m_overviewCameraPoint
+                );
+            }
+        }
+
         if (m_grayscaleFeature != null)
             m_grayscaleFeature.SetActive(true);
 

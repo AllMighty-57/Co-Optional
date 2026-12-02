@@ -116,17 +116,18 @@ public class PlayerController : NetworkBehaviour
     {
         if (!IsServer || m_isDead.Value)
             return;
+        
+        DropCurrentItem();
 
         m_isDead.Value = true;
 
-        DropCurrentItem();
-
-        GameManager gameManager = FindFirstObjectByType<GameManager>();
+        GameManager gameManager =
+            FindFirstObjectByType<GameManager>();
 
         if (gameManager != null)
         {
+            gameManager.RegisterPlayerDeath(OwnerClientId);
             gameManager.SpawnHead();
-            gameManager.ReportPlayerDeathServerRpc();
         }
 
         TriggerDeathCameraShakeClientRpc(OwnerClientId);

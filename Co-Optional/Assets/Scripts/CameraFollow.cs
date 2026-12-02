@@ -16,6 +16,8 @@ public class CameraFollow : NetworkBehaviour
     private Vector3 m_originPosition;
     private Quaternion m_originRotation;
 
+    private bool m_isOverviewCamera;
+
     private float yaw;
     private float pitch;
 
@@ -96,7 +98,7 @@ public class CameraFollow : NetworkBehaviour
 
     private void LateUpdate()
     {
-        if (!IsOwner || m_camera == null || m_followTarget == null)
+        if (!IsOwner || m_camera == null || m_followTarget == null || m_isOverviewCamera)
             return;
 
         float mouseX = Input.GetAxis("Mouse X");
@@ -130,6 +132,22 @@ public class CameraFollow : NetworkBehaviour
             return;
 
         m_followTarget = target;
+    }
+
+    public void SwitchToOverviewCamera(Transform overviewPoint)
+    {
+        if (!IsOwner || overviewPoint == null)
+            return;
+
+        m_isOverviewCamera = true;
+
+        m_camera.transform.SetPositionAndRotation(
+            overviewPoint.position,
+            overviewPoint.rotation
+        );
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     override public void OnNetworkDespawn()
