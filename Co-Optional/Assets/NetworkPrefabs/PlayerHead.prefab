@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 4885576753570218352}
   - component: {fileID: -2228524511033932094}
   - component: {fileID: -7443192484739287003}
-  - component: {fileID: 1833622880825705769}
+  - component: {fileID: -4894178241492675106}
   m_Layer: 6
   m_Name: PlayerHead
   m_TagString: Player
@@ -292,7 +292,7 @@ MonoBehaviour:
   m_objectType: 3
   m_componentController: {fileID: -2228524511033932094}
   m_rigidbody: {fileID: 4885576753570218352}
---- !u!114 &1833622880825705769
+--- !u!114 &-4894178241492675106
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -301,9 +301,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2002780401382351680}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce5ac12bdc8a6234380064e6ccaccccf, type: 3}
+  m_Script: {fileID: 11500000, guid: 688cd9ba865979c44bb52932e337a853, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FallenOff
+  m_EditorClassIdentifier: Assembly-CSharp::HeadFellOff
   ShowTopMostFoldoutHeaderGroup: 1
-  objectToWatch: {fileID: 8308737993635808209}
-  fallHeight: -35
+  m_returnPoint: {fileID: 0}
+  m_fallHeight: -15

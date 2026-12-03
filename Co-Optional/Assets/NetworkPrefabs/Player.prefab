@@ -262,7 +262,6 @@ MonoBehaviour:
   m_fallenOff: {fileID: 6799742885163071854}
   m_cameraFollow: {fileID: 6104520908942253826}
   m_playerBodyVisual: {fileID: 1709112189288428314}
-  m_headDropPoint: {fileID: 0}
 --- !u!114 &6104520908942253826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,9 +276,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   ShowTopMostFoldoutHeaderGroup: 1
   mouseSensitivity: 1.5
-  minPitch: -25
-  maxPitch: 30
+  minPitch: 6.5
+  maxPitch: 17.8
   lookTargetOffset: {x: 0, y: 1, z: 0}
+  shakeDuration: 0.4
+  shakeMagnitude: 0.2
 --- !u!114 &6799742885163071854
 MonoBehaviour:
   m_ObjectHideFlags: 0

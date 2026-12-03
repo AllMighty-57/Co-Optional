@@ -15,8 +15,8 @@ public class GameManager : NetworkBehaviour
 
     [SerializeField]
     private GameObject m_playerHeadPrefab;
-    [SerializeField]
-    private Transform m_headSpawnPoint;
+    
+    public Transform m_headSpawnPoint;
 
     [SerializeField]
     private EndGoalReached m_endGoal1;
