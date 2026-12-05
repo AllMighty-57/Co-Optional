@@ -171,26 +171,7 @@ public class GameManager : NetworkBehaviour
 
     }
 
-<<<<<<< HEAD
-    private void OnPermanentButtonsVisibilityChanged(bool oldValue,bool newValue)
-    {
-        ApplyPermanentButtonsVisibility(newValue);
-    }
 
-    private void ApplyPermanentButtonsVisibility(bool visible)
-    {
-        if (m_permButtons == null)
-            return;
-
-        foreach (ButtonPerm button in m_permButtons)
-        {
-            if (button != null)
-                button.SetVisible(visible);
-        }
-    }
-
-=======
->>>>>>> parent of 29ff86e (Optimized Game Manager)
     public void RegisterPlayerDeath(ulong clientId)
     {
         if (!IsServer)
