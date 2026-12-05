@@ -61,7 +61,15 @@ public class Menu : MonoBehaviour
             || !network.IsHost || isStartingGame)
             return;
 
+        if (session == null || session.PlayerCount < 2)
+        {
+            Debug.LogWarning(
+                "Cannot start until both players are connected.");
+            return;
+        }
+
         isStartingGame = true;
+
         if (startGameButton != null)
             startGameButton.interactable = false;
 
@@ -294,6 +302,7 @@ public class Menu : MonoBehaviour
     private void ReturnToCreateRoomScreen()
     {
         UnsubscribeFromSessionEvents();
+        UnsubscribeFromPlayerEvents();
 
         session = null;
         isStartingGame = false;
@@ -303,6 +312,7 @@ public class Menu : MonoBehaviour
     private void OnDestroy()
     {
         UnsubscribeFromSessionEvents();
+        UnsubscribeFromPlayerEvents();
     }
 
     void SetScreen(GameObject screen)

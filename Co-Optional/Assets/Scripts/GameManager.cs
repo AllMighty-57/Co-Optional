@@ -104,8 +104,11 @@ public class GameManager : NetworkBehaviour
         NetworkManager.OnClientConnectedCallback += SpawnPlayer;
         NetworkManager.SceneManager.OnLoadEventCompleted += HandleSceneLoadCompleted;
 
-        m_endGoal1.OnGoalStateChanged += CheckWinCondition;
-        m_endGoal2.OnGoalStateChanged += CheckWinCondition;
+        if (m_endGoal1 != null)
+            m_endGoal1.OnGoalStateChanged += CheckWinCondition;
+
+        if (m_endGoal2 != null)
+            m_endGoal2.OnGoalStateChanged += CheckWinCondition;
 
         m_permButtonsVisible.OnValueChanged += OnPermanentButtonsVisibilityChanged;
         ApplyPermanentButtonsVisibility(m_permButtonsVisible.Value);
@@ -138,6 +141,12 @@ public class GameManager : NetworkBehaviour
     {
         if (!IsServer || m_winTriggered)
             return;
+
+        if (m_endGoal1 == null || m_endGoal2 == null)
+        {
+            Debug.LogError("End goal references are missing.");
+            return;
+        }
 
         if (m_endGoal1.IsGoalReached && m_endGoal2.IsGoalReached)
         {
@@ -180,9 +189,7 @@ public class GameManager : NetworkBehaviour
 
     }
 
-    private void OnPermanentButtonsVisibilityChanged(
-    bool oldValue,
-    bool newValue)
+    private void OnPermanentButtonsVisibilityChanged(bool oldValue,bool newValue)
     {
         ApplyPermanentButtonsVisibility(newValue);
     }
@@ -272,8 +279,11 @@ public class GameManager : NetworkBehaviour
             NetworkManager.OnClientConnectedCallback -= SpawnPlayer; 
             NetworkManager.SceneManager.OnLoadEventCompleted -= HandleSceneLoadCompleted;
 
-            m_endGoal1.OnGoalStateChanged -= CheckWinCondition;
-            m_endGoal2.OnGoalStateChanged -= CheckWinCondition;
+            if (m_endGoal1 != null)
+                m_endGoal1.OnGoalStateChanged -= CheckWinCondition;
+
+            if (m_endGoal2 != null)
+                m_endGoal2.OnGoalStateChanged -= CheckWinCondition;
 
             m_permButtonsVisible.OnValueChanged -= OnPermanentButtonsVisibilityChanged;
 
@@ -284,10 +294,35 @@ public class GameManager : NetworkBehaviour
 
     private void SpawnPlayer(ulong clientID)
     {
-        if (NetworkManager.ConnectedClients[clientID].PlayerObject != null)
+        if (!NetworkManager.ConnectedClients.TryGetValue(
+            clientID,
+            out NetworkClient client))
+        {
+            Debug.LogWarning(
+                $"Client {clientID} disconnected before spawning.");
             return;
-        GameObject player = Instantiate(m_playerPrefab);
-        player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientID, true);
+        }
+
+        if (client.PlayerObject != null)
+            return;
+
+        if (m_playerPrefab == null)
+        {
+            Debug.LogError("Player prefab is not assigned.");
+            return;
+        }
+
+        NetworkObject playerObject =
+            Instantiate(m_playerPrefab).GetComponent<NetworkObject>();
+
+        if (playerObject == null)
+        {
+            Debug.LogError(
+                "Player prefab does not contain a NetworkObject.");
+            return;
+        }
+
+        playerObject.SpawnAsPlayerObject(clientID, true);
     }
 
     public void SpawnHead()
