@@ -31,16 +31,10 @@ public class GameManager : NetworkBehaviour
 
 
     [SerializeField]
-    private ButtonPerm[] m_permButtons;
+    private GameObject m_permButton;
 
-    private bool recoverySystemActivated;
-
-    private NetworkVariable<bool> m_permButtonsVisible = new NetworkVariable<bool>(
-        false,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server
-    );
-
+    [SerializeField]
+    private Transform m_permButtonSpawn;
 
     [Header("Lose Screen")]
     [SerializeField]
@@ -55,12 +49,12 @@ public class GameManager : NetworkBehaviour
 
     private ScriptableRendererFeature m_grayscaleFeature;
 
-
     [SerializeField]
     private float m_restartDelay = 2f;
 
     private bool m_winTriggered;
     private bool m_loseTriggered;
+    private bool potentialSoftlock;
     private readonly HashSet<ulong> m_deadPlayers = new();
 
     private void FindGrayscaleFeature()
@@ -75,7 +69,6 @@ public class GameManager : NetworkBehaviour
         {
             if (feature != null && feature.name == m_grayscaleFeatureName)
             {
-                Debug.Log($"Found renderer feature named '{m_grayscaleFeatureName}'.");
                 m_grayscaleFeature = feature;
                 m_grayscaleFeature.SetActive(false);
                 return;
@@ -110,31 +103,21 @@ public class GameManager : NetworkBehaviour
         if (m_endGoal2 != null)
             m_endGoal2.OnGoalStateChanged += CheckWinCondition;
 
-        m_permButtonsVisible.OnValueChanged += OnPermanentButtonsVisibilityChanged;
-        ApplyPermanentButtonsVisibility(m_permButtonsVisible.Value);
-
     }
 
     private void AntiSoftlockProtocolV1()
     {
-        if (!IsServer || recoverySystemActivated)
+        if (!IsServer || potentialSoftlock)
             return;
 
-        if (HasFallenOff != null && HasFallenOff.HasFallen)
+        if (HasFallenOff.HasFallen)
         {
-            ActivateRecoverySystem();
+            potentialSoftlock = true;
+            m_permButton.transform.SetPositionAndRotation(
+                m_permButtonSpawn.position,
+                m_permButtonSpawn.rotation
+            );
         }
-    }
-
-    private void ActivateRecoverySystem()
-    {
-        if (!IsServer || recoverySystemActivated)
-            return;
-
-        recoverySystemActivated = true;
-        m_permButtonsVisible.Value = true;
-
-        Debug.Log("Recovery system activated. Permanent buttons revealed.");
     }
 
     private void CheckWinCondition()
@@ -184,11 +167,11 @@ public class GameManager : NetworkBehaviour
 
         m_loseTriggered = true;
         BeginLoseSequenceClientRpc();
-        Debug.Log("Check Alive runs");
         StartCoroutine(RestartLevelAfterDelay());
 
     }
 
+<<<<<<< HEAD
     private void OnPermanentButtonsVisibilityChanged(bool oldValue,bool newValue)
     {
         ApplyPermanentButtonsVisibility(newValue);
@@ -206,6 +189,8 @@ public class GameManager : NetworkBehaviour
         }
     }
 
+=======
+>>>>>>> parent of 29ff86e (Optimized Game Manager)
     public void RegisterPlayerDeath(ulong clientId)
     {
         if (!IsServer)
@@ -213,9 +198,6 @@ public class GameManager : NetworkBehaviour
 
         if (!m_deadPlayers.Add(clientId))
             return;
-
-        // One player death reveals both permanent buttons.
-        ActivateRecoverySystem();
     }
 
     [Rpc(SendTo.Everyone)]
@@ -223,8 +205,6 @@ public class GameManager : NetworkBehaviour
     {
         NetworkObject localPlayer =
             NetworkManager.Singleton.LocalClient.PlayerObject;
-
-        Debug.Log("BeginLoseSequenceClientRpc can start");
 
         if (localPlayer != null && m_overviewCameraPoint != null)
         {
@@ -235,8 +215,7 @@ public class GameManager : NetworkBehaviour
             {
                 cameraFollow.SwitchToOverviewCamera(
                     m_overviewCameraPoint
-                ); 
-                Debug.Log("Camera switched to overview camera");
+                );
             }
         }
 
@@ -245,7 +224,6 @@ public class GameManager : NetworkBehaviour
 
         if (m_loseScreen != null)
             m_loseScreen.SetActive(true);
-        Debug.Log("Lose screen activated");
     }
 
     private IEnumerator RestartLevelAfterDelay()
@@ -284,8 +262,6 @@ public class GameManager : NetworkBehaviour
 
             if (m_endGoal2 != null)
                 m_endGoal2.OnGoalStateChanged -= CheckWinCondition;
-
-            m_permButtonsVisible.OnValueChanged -= OnPermanentButtonsVisibilityChanged;
 
         }
 

@@ -8,14 +8,10 @@ public class ButtonPerm : NetworkBehaviour
     private ComponentController m_buttonNormal;
     [SerializeField]
     private ComponentController m_buttonDepressed;
-
     [SerializeField]
     private Animator m_animator;
     [SerializeField]
     private ButtonToggle m_toggleButton;
-
-    [SerializeField]
-    private PathFlicker m_pathFlicker;
 
     private NetworkVariable<bool> activated = new NetworkVariable<bool>(
         false,
@@ -60,16 +56,5 @@ public class ButtonPerm : NetworkBehaviour
 
         // Prevent the normal button from changing the door state.
         m_toggleButton.permActivated = isActivated;
-
-        if (isActivated && m_pathFlicker != null)
-        {
-            m_pathFlicker.BeginFlickering();
-        }
     }
-
-    public void SetVisible(bool visible)
-    {
-        gameObject.SetActive(visible);
-    }
-
 }
