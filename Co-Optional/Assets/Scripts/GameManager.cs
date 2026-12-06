@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -31,10 +32,17 @@ public class GameManager : NetworkBehaviour
 
 
     [SerializeField]
-    private GameObject m_permButton;
-
+    private ComponentController[] m_permButtons;
     [SerializeField]
-    private Transform m_permButtonSpawn;
+    private ComponentController[] m_permButtonChildControllers;
+
+    private NetworkVariable<bool> m_permButtonsVisible =
+    new NetworkVariable<bool>(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
 
     [Header("Lose Screen")]
     [SerializeField]
@@ -92,8 +100,12 @@ public class GameManager : NetworkBehaviour
         if (m_loseScreen != null)
             m_loseScreen.SetActive(false);
 
+        m_permButtonsVisible.OnValueChanged += OnPermanentButtonsVisibilityChanged;
+        PermButtonsActivate(m_permButtonsVisible.Value);
+
         if (!IsServer)
             return;
+
         NetworkManager.OnClientConnectedCallback += SpawnPlayer;
         NetworkManager.SceneManager.OnLoadEventCompleted += HandleSceneLoadCompleted;
 
@@ -110,14 +122,43 @@ public class GameManager : NetworkBehaviour
         if (!IsServer || potentialSoftlock)
             return;
 
-        if (HasFallenOff.HasFallen)
+        if (HasFallenOff != null && HasFallenOff.HasFallen)
         {
             potentialSoftlock = true;
-            m_permButton.transform.SetPositionAndRotation(
-                m_permButtonSpawn.position,
-                m_permButtonSpawn.rotation
-            );
+
+            m_permButtonsVisible.Value = potentialSoftlock;
+
+            PermButtonsActivate(m_permButtonsVisible.Value);
         }
+    }
+
+    private void OnPermanentButtonsVisibilityChanged(
+    bool oldValue,
+    bool newValue)
+    {
+        PermButtonsActivate(newValue);
+    }
+
+    private void PermButtonsActivate(bool visible)
+    {
+        if (m_permButtons == null)
+            return;
+
+        foreach (ComponentController button in m_permButtons)
+        {
+            if (button != null)
+                button.SetEnabled(visible);
+        }
+
+        if (m_permButtonChildControllers == null)
+            return;
+
+        foreach (ComponentController childController in m_permButtonChildControllers)
+        {
+            if (childController != null)
+                childController.SetEnabled(visible);
+        }
+
     }
 
     private void CheckWinCondition()
@@ -179,6 +220,8 @@ public class GameManager : NetworkBehaviour
 
         if (!m_deadPlayers.Add(clientId))
             return;
+        // The first player death reveals both permanent buttons.
+        m_permButtonsVisible.Value = true;
     }
 
     [Rpc(SendTo.Everyone)]
@@ -233,6 +276,8 @@ public class GameManager : NetworkBehaviour
 
     override public void OnNetworkDespawn()
     {
+        m_permButtonsVisible.OnValueChanged -= OnPermanentButtonsVisibilityChanged;
+
         if (IsServer)
         {
             NetworkManager.OnClientConnectedCallback -= SpawnPlayer; 

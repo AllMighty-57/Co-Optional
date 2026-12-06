@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PermButtonPlatform
       objectReference: {fileID: 0}
+    - target: {fileID: 4035706013500119644, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+      propertyPath: StartEnabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5703872060544347789, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.216627
@@ -97,6 +101,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3426199854418779125, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5262841376187345977}
+    - targetCorrespondingSourceObject: {fileID: 3426199854418779125, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7485937030593340371}
   m_SourcePrefab: {fileID: 100100000, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
 --- !u!114 &1611146133890702992 stripped
 MonoBehaviour:
@@ -109,6 +116,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
+--- !u!65 &2333383427482804496 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 6931098197387978006, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+  m_PrefabInstance: {fileID: 4634734856424408070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3108151082540275550 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7742739145268876120, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+  m_PrefabInstance: {fileID: 4634734856424408070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7255310462618465188 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2657661059665508258, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+  m_PrefabInstance: {fileID: 4634734856424408070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &8054827572621658789 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 3429946088712212131, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+  m_PrefabInstance: {fileID: 4634734856424408070}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8060788396339765235 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3426199854418779125, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
@@ -172,10 +199,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 792050f8c61dd3640ba6620de62bf113, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonPerm
+  ShowTopMostFoldoutHeaderGroup: 1
   m_buttonNormal: {fileID: 8669526002966814298}
   m_buttonDepressed: {fileID: 1611146133890702992}
   m_animator: {fileID: 0}
-  m_toggleButton: {fileID: 0}
+  m_pathFlicker: {fileID: 0}
+--- !u!114 &-7485937030593340371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8060788396339765235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
+  ShowTopMostFoldoutHeaderGroup: 1
+  StartEnabled: 0
+  Components:
+  - name: PermButtonPlatform (Box Collider)
+    InvertEnabled: 0
+    EnableDelay: 0
+    DisableDelay: 0
+    Component: {fileID: 2333383427482804496}
+  - name: ButtonNormal (Mesh Renderer)
+    InvertEnabled: 0
+    EnableDelay: 0
+    DisableDelay: 0
+    Component: {fileID: 7255310462618465188}
+  - name: ButtonBase (Mesh Renderer)
+    InvertEnabled: 0
+    EnableDelay: 0
+    DisableDelay: 0
+    Component: {fileID: 3108151082540275550}
+  - name: ButtonBase (Box Collider)
+    InvertEnabled: 0
+    EnableDelay: 0
+    DisableDelay: 0
+    Component: {fileID: 8054827572621658789}
 --- !u!114 &8669526002966814298 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4035706013500119644, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}

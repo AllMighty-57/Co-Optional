@@ -10,8 +10,9 @@ public class ButtonPerm : NetworkBehaviour
     private ComponentController m_buttonDepressed;
     [SerializeField]
     private Animator m_animator;
+
     [SerializeField]
-    private ButtonToggle m_toggleButton;
+    private PathFlicker m_pathFlicker;
 
     private NetworkVariable<bool> activated = new NetworkVariable<bool>(
         false,
@@ -49,12 +50,28 @@ public class ButtonPerm : NetworkBehaviour
     }
 
     private void ApplyButtonState(bool isActivated)
-    {
+    { 
+        GameObject findButton = GameObject.FindWithTag("Toggle");
+        ButtonToggle m_toggleButton;
+
+        if (findButton != null)
+            m_toggleButton = findButton.GetComponent<ButtonToggle>();
+        else
+            m_toggleButton = null;
+
         m_animator.SetBool("Button_down", isActivated);
         m_buttonDepressed.SetEnabled(isActivated);
         m_buttonNormal.SetEnabled(!isActivated);
 
-        // Prevent the normal button from changing the door state.
-        m_toggleButton.permActivated = isActivated;
+        if (m_toggleButton != null)
+        {     
+            // Prevent the normal button from changing the door state.
+            m_toggleButton.permActivated = isActivated;
+        }
+        
+        if (isActivated && m_pathFlicker != null)
+        {
+            m_pathFlicker.BeginFlickering();
+        }
     }
 }

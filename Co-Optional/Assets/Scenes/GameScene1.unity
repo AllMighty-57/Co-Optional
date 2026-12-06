@@ -484,13 +484,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7485937030593340371, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+      propertyPath: Components.Array.data[1].InvertEnabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.139999
       objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.417
+      value: 0.147
       objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.z
@@ -569,6 +573,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+--- !u!114 &237674454 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -7485937030593340371, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+  m_PrefabInstance: {fileID: 237674453}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
+--- !u!114 &237674455 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8669526002966814298, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+  m_PrefabInstance: {fileID: 237674453}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
 --- !u!1 &263326126
 GameObject:
   m_ObjectHideFlags: 0
@@ -2141,11 +2167,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3352140163264960147, guid: 5b5436c1bb55d7c47994fad428657b42, type: 3}
   m_PrefabInstance: {fileID: 200204462}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1479348432 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8060788396339765235, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-  m_PrefabInstance: {fileID: 237674453}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1595018920
 GameObject:
   m_ObjectHideFlags: 0
@@ -2649,37 +2670,6 @@ Transform:
   - {fileID: 943925483}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2028501803
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2028501804}
-  m_Layer: 0
-  m_Name: PermButtonSpawn
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2028501804
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2028501803}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.139999, y: 0.12, z: -36.65688}
-  m_LocalScale: {x: 1.1532, y: 1.1532, z: 1.1532}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2055231729
 GameObject:
   m_ObjectHideFlags: 0
@@ -2812,8 +2802,10 @@ MonoBehaviour:
   m_endGoal2: {fileID: 771884226}
   HasFallenOff: {fileID: 200204463}
   m_overviewCameraPoint: {fileID: 1595018921}
-  m_permButton: {fileID: 1479348432}
-  m_permButtonSpawn: {fileID: 2028501804}
+  m_permButtons:
+  - {fileID: 237674454}
+  m_permButtonChildControllers:
+  - {fileID: 237674455}
   m_loseScreen: {fileID: 1703223139}
   m_rendererData: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
   m_grayscaleFeatureName: Grayscale Full Screen Pass
@@ -2973,7 +2965,6 @@ SceneRoots:
   - {fileID: 1142172388}
   - {fileID: 6246999869560526983}
   - {fileID: 872175771}
-  - {fileID: 2028501804}
   - {fileID: 237674453}
   - {fileID: 200204462}
   - {fileID: 1679028351}

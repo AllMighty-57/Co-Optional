@@ -125,7 +125,7 @@ GameObject:
   - component: {fileID: 6711327557283754411}
   m_Layer: 0
   m_Name: ButtonPlatform
-  m_TagString: Untagged
+  m_TagString: Toggle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -188,7 +188,7 @@ MonoBehaviour:
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 0
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -210,7 +210,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonToggle
   m_buttonNormal: {fileID: 4035706013500119644}
   m_buttonDepressed: {fileID: 6199787716662581910}
-  wallObject: {fileID: 0}
+  m_animator: {fileID: 0}
+  permActivated: 0
 --- !u!1 &5833301743008112028
 GameObject:
   m_ObjectHideFlags: 0
