@@ -494,7 +494,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.147
+      value: 0.187
       objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.z
@@ -548,6 +548,14 @@ PrefabInstance:
       propertyPath: m_toggleButton
       value: 
       objectReference: {fileID: 894995791}
+    - target: {fileID: 5262841376187345977, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+      propertyPath: m_activationType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262841376187345977, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+      propertyPath: m_activatedObject
+      value: 
+      objectReference: {fileID: 943925482}
     - target: {fileID: 7301818570981190235, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -568,33 +576,16 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8669526002966814298, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+      propertyPath: StartEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: -7485937030593340371, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
---- !u!114 &237674454 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -7485937030593340371, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-  m_PrefabInstance: {fileID: 237674453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
---- !u!114 &237674455 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8669526002966814298, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-  m_PrefabInstance: {fileID: 237674453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
 --- !u!1 &263326126
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,6 +1030,37 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4616164702064600796, guid: 5b5436c1bb55d7c47994fad428657b42, type: 3}
   m_PrefabInstance: {fileID: 200204462}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &517868878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 517868879}
+  m_Layer: 0
+  m_Name: PermButtonsSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &517868879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 517868878}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -8.139999, y: 0.187, z: -36.65688}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &577703658
 GameObject:
   m_ObjectHideFlags: 0
@@ -1544,7 +1566,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6711327557283754411, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
   m_PrefabInstance: {fileID: 1142172388}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1142172389}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c7c43f9df27fb0458f3dbdd32294112, type: 3}
@@ -1950,6 +1972,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+--- !u!1 &1142172389 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3426199854418779125, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+  m_PrefabInstance: {fileID: 1142172388}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1162539344
 GameObject:
   m_ObjectHideFlags: 0
@@ -2803,9 +2830,9 @@ MonoBehaviour:
   HasFallenOff: {fileID: 200204463}
   m_overviewCameraPoint: {fileID: 1595018921}
   m_permButtons:
-  - {fileID: 237674454}
-  m_permButtonChildControllers:
-  - {fileID: 237674455}
+  - {fileID: 1142172389}
+  m_permButtonSpawnPoints:
+  - {fileID: 517868879}
   m_loseScreen: {fileID: 1703223139}
   m_rendererData: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
   m_grayscaleFeatureName: Grayscale Full Screen Pass
@@ -2967,4 +2994,5 @@ SceneRoots:
   - {fileID: 872175771}
   - {fileID: 237674453}
   - {fileID: 200204462}
+  - {fileID: 517868879}
   - {fileID: 1679028351}

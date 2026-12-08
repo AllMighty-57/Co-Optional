@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using Unity.Netcode.Components;
 using UnityEngine;
@@ -8,11 +9,11 @@ public class ButtonPerm : NetworkBehaviour
     private ComponentController m_buttonNormal;
     [SerializeField]
     private ComponentController m_buttonDepressed;
-    [SerializeField]
-    private Animator m_animator;
 
     [SerializeField]
-    private PathFlicker m_pathFlicker;
+    private GameObject m_activatedObject;
+    [SerializeField]
+    private ButtonActivationType m_activationType;
 
     private NetworkVariable<bool> activated = new NetworkVariable<bool>(
         false,
@@ -50,28 +51,53 @@ public class ButtonPerm : NetworkBehaviour
     }
 
     private void ApplyButtonState(bool isActivated)
-    { 
+    {
         GameObject findButton = GameObject.FindWithTag("Toggle");
-        ButtonToggle m_toggleButton;
+        ButtonToggle toggleButton = findButton == null
+            ? null
+            : findButton.GetComponent<ButtonToggle>();
 
-        if (findButton != null)
-            m_toggleButton = findButton.GetComponent<ButtonToggle>();
-        else
-            m_toggleButton = null;
+        if (m_buttonDepressed != null)
+            m_buttonDepressed.SetEnabled(isActivated);
 
-        m_animator.SetBool("Button_down", isActivated);
-        m_buttonDepressed.SetEnabled(isActivated);
-        m_buttonNormal.SetEnabled(!isActivated);
+        if (m_buttonNormal != null)
+            m_buttonNormal.SetEnabled(!isActivated);
 
-        if (m_toggleButton != null)
-        {     
-            // Prevent the normal button from changing the door state.
-            m_toggleButton.permActivated = isActivated;
-        }
-        
-        if (isActivated && m_pathFlicker != null)
+        if (toggleButton != null)
         {
-            m_pathFlicker.BeginFlickering();
+            // Prevent the normal button from changing the door state.
+            toggleButton.permActivated = isActivated;
+        }
+
+        SetActivatedObject(isActivated);
+    }
+
+    private void SetActivatedObject(bool isActivated)
+    {
+        if (m_activatedObject == null)
+            return;
+
+        switch (m_activationType)
+        {
+            case ButtonActivationType.Animator:
+                Animator animator = m_activatedObject.GetComponent<Animator>();
+                if (animator != null)
+                {
+                    animator.SetBool("Button_down", isActivated);
+                }
+                break; 
+
+            case ButtonActivationType.Path:
+                PathFlicker pathFlicker = m_activatedObject.GetComponent<PathFlicker>();
+                if (pathFlicker != null)
+                {
+                    if (isActivated)
+                    {
+                        pathFlicker.BeginFlickering();
+                    }
+                    
+                }
+                break;
         }
     }
 }

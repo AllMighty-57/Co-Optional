@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -32,9 +33,10 @@ public class GameManager : NetworkBehaviour
 
 
     [SerializeField]
-    private ComponentController[] m_permButtons;
+    private GameObject[] m_permButtons;
+
     [SerializeField]
-    private ComponentController[] m_permButtonChildControllers;
+    private Transform[] m_permButtonSpawnPoints;
 
     private NetworkVariable<bool> m_permButtonsVisible =
     new NetworkVariable<bool>(
@@ -63,7 +65,9 @@ public class GameManager : NetworkBehaviour
     private bool m_winTriggered;
     private bool m_loseTriggered;
     private bool potentialSoftlock;
-    private readonly HashSet<ulong> m_deadPlayers = new();
+    private readonly HashSet<ulong> m_deadPlayers = new(); 
+
+    private static int incre = 0;
 
     private void FindGrayscaleFeature()
     {
@@ -86,8 +90,7 @@ public class GameManager : NetworkBehaviour
         Debug.LogError(
             $"Could not find renderer feature named '{m_grayscaleFeatureName}'.");
     }
-
-
+    
     override public void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
@@ -141,24 +144,22 @@ public class GameManager : NetworkBehaviour
 
     private void PermButtonsActivate(bool visible)
     {
-        if (m_permButtons == null)
+        if (m_permButtons == null || visible == false)
             return;
 
-        foreach (ComponentController button in m_permButtons)
+        foreach (GameObject button in m_permButtons)
         {
-            if (button != null)
-                button.SetEnabled(visible);
+            if (button != null || m_permButtonSpawnPoints != null)
+            {
+                button.transform.SetPositionAndRotation(
+                    m_permButtonSpawnPoints[incre].position,
+                    m_permButtonSpawnPoints[incre].rotation
+                );
+
+                incre++;
+            }
         }
-
-        if (m_permButtonChildControllers == null)
-            return;
-
-        foreach (ComponentController childController in m_permButtonChildControllers)
-        {
-            if (childController != null)
-                childController.SetEnabled(visible);
-        }
-
+               
     }
 
     private void CheckWinCondition()
