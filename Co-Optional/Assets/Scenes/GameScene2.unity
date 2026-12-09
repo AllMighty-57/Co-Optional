@@ -526,6 +526,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 268120401}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &281128728
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 281128729}
+  m_Layer: 0
+  m_Name: ButtonSpawn (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &281128729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 281128728}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -8.12, y: 0.187, z: -76.11}
+  m_LocalScale: {x: 1.1532, y: 1.1532, z: 1.1532}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &310532228
 GameObject:
   m_ObjectHideFlags: 0
@@ -775,6 +806,37 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &364666920
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 364666921}
+  m_Layer: 0
+  m_Name: ButtonSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &364666921
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364666920}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -11.211203, y: 0.182, z: -3.8104913}
+  m_LocalScale: {x: 1.1532, y: 1.1532, z: 1.1532}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &397169241
 GameObject:
   m_ObjectHideFlags: 0
@@ -1023,6 +1085,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 514207430}
+  - component: {fileID: 514207431}
   m_Layer: 0
   m_Name: CorrectPath
   m_TagString: Untagged
@@ -1058,6 +1121,23 @@ Transform:
   - {fileID: 1082412681}
   m_Father: {fileID: 1924642998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &514207431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514207429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b77335c064d8537438469e7b66452275, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PathFlicker
+  pathRoot: {fileID: 514207430}
+  flickerColor: {r: 0, g: 1, b: 0, a: 1}
+  hiddenColor: {r: 1, g: 1, b: 1, a: 1}
+  flickerSpeed: 2
+  minimumBrightness: 0.35
 --- !u!1 &577703658
 GameObject:
   m_ObjectHideFlags: 0
@@ -1776,7 +1856,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00000045104207
+      value: -0.446
       objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1813,7 +1893,15 @@ PrefabInstance:
     - target: {fileID: 5262841376187345977, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_pathFlicker
       value: 
-      objectReference: {fileID: 985514860}
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262841376187345977, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+      propertyPath: m_activationType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262841376187345977, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+      propertyPath: m_activatedObject
+      value: 
+      objectReference: {fileID: 514207429}
     - target: {fileID: 7301818570981190235, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -1833,55 +1921,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8060788396339765235, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 985514860}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
 --- !u!1 &985514858 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8060788396339765235, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
   m_PrefabInstance: {fileID: 985514857}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &985514859 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -7485937030593340371, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-  m_PrefabInstance: {fileID: 985514857}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 985514858}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
---- !u!114 &985514860
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 985514858}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77335c064d8537438469e7b66452275, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PathFlicker
-  pathRoot: {fileID: 514207430}
-  flickerColor: {r: 0, g: 1, b: 0, a: 1}
-  hiddenColor: {r: 1, g: 1, b: 1, a: 1}
-  flickerSpeed: 2
-  minimumBrightness: 0.35
---- !u!114 &985514861 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8669526002966814298, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-  m_PrefabInstance: {fileID: 985514857}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
 --- !u!1 &1037863155
 GameObject:
   m_ObjectHideFlags: 0
@@ -2813,7 +2859,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00000045104207
+      value: -0.684
       objectReference: {fileID: 0}
     - target: {fileID: 1115163866822158987, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2850,7 +2896,15 @@ PrefabInstance:
     - target: {fileID: 5262841376187345977, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_pathFlicker
       value: 
-      objectReference: {fileID: 1350971585}
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262841376187345977, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+      propertyPath: m_activationType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262841376187345977, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
+      propertyPath: m_activatedObject
+      value: 
+      objectReference: {fileID: 514207429}
     - target: {fileID: 7301818570981190235, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -2870,55 +2924,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8060788396339765235, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1350971585}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
 --- !u!1 &1350971583 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8060788396339765235, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
   m_PrefabInstance: {fileID: 1350971582}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1350971584 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -7485937030593340371, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-  m_PrefabInstance: {fileID: 1350971582}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1350971583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
---- !u!114 &1350971585
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1350971583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77335c064d8537438469e7b66452275, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PathFlicker
-  pathRoot: {fileID: 514207430}
-  flickerColor: {r: 0, g: 1, b: 0, a: 1}
-  hiddenColor: {r: 1, g: 1, b: 1, a: 1}
-  flickerSpeed: 2
-  minimumBrightness: 0.35
---- !u!114 &1350971586 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8669526002966814298, guid: d8002b3a3e226604694c1bcb153e26ae, type: 3}
-  m_PrefabInstance: {fileID: 1350971582}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0b25b3f95e5324abc80c09cb29f271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.ComponentController
 --- !u!1 &1405423944
 GameObject:
   m_ObjectHideFlags: 0
@@ -4020,11 +4032,11 @@ MonoBehaviour:
   HasFallenOff: {fileID: 0}
   m_overviewCameraPoint: {fileID: 1630446759}
   m_permButtons:
-  - {fileID: 1350971584}
-  - {fileID: 985514859}
-  m_permButtonChildControllers:
-  - {fileID: 1350971586}
-  - {fileID: 985514861}
+  - {fileID: 1350971583}
+  - {fileID: 985514858}
+  m_permButtonSpawnPoints:
+  - {fileID: 364666921}
+  - {fileID: 281128729}
   m_loseScreen: {fileID: 108475960}
   m_rendererData: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
   m_grayscaleFeatureName: Grayscale Full Screen Pass
@@ -4128,5 +4140,7 @@ SceneRoots:
   - {fileID: 872175771}
   - {fileID: 1679028351}
   - {fileID: 595475297}
+  - {fileID: 364666921}
+  - {fileID: 281128729}
   - {fileID: 1350971582}
   - {fileID: 985514857}
