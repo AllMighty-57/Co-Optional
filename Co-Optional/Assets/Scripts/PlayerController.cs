@@ -109,7 +109,23 @@ public class PlayerController : NetworkBehaviour
         {
             m_animationEvents.OnInteract += HandleInteractAction;
             m_animationEvents.OnAnimationDone += HandleAnimationDone;
+
+            string playerName =
+            PlayerPrefs.GetString("PlayerName", $"Player {OwnerClientId + 1}");
+
+            SubmitPlayerNameRpc(playerName);
         }
+    }
+
+    [Rpc(SendTo.Server)]
+    private void SubmitPlayerNameRpc(string playerName)
+    {
+        if (CoopRunTracker.Instance == null)
+            return;
+
+        CoopRunTracker.Instance.RegisterPlayer(
+            OwnerClientId,
+            playerName);
     }
 
     private void HandlePlayerDeath()

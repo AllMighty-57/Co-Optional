@@ -9,6 +9,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using static UnityEngine.LowLevelPhysics2D.PhysicsLayers;
 
 public class GameManager : NetworkBehaviour
 {
@@ -110,6 +111,8 @@ public class GameManager : NetworkBehaviour
         if (!IsServer)
             return;
 
+        CoopRunTracker.Instance.CheckSceneStarted(SceneManager.GetActiveScene().name);
+
         NetworkManager.OnClientConnectedCallback += SpawnPlayer;
         NetworkManager.SceneManager.OnLoadEventCompleted += HandleSceneLoadCompleted;
 
@@ -191,28 +194,36 @@ public class GameManager : NetworkBehaviour
             return;
         }
 
-        if (m_endGoal1.IsGoalReached && m_endGoal2.IsGoalReached)
+        if (!m_endGoal1.IsGoalReached && !m_endGoal2.IsGoalReached)
+            return;
+
+        string currentSceneName =
+        SceneManager.GetActiveScene().name;
+
+        CoopRunTracker.Instance.CheckForFinalLevelCompletion(
+            currentSceneName);
+
+        m_winTriggered = true;
+
+        int nextSceneBuildIndex =
+            SceneManager.GetActiveScene().buildIndex + 1;
+
+        if (nextSceneBuildIndex >= SceneManager.sceneCountInBuildSettings)
         {
-            int nextSceneBuildIndex =
-                SceneManager.GetActiveScene().buildIndex + 1;
-
-            if (nextSceneBuildIndex >= SceneManager.sceneCountInBuildSettings)
-            {
-                Debug.LogError(
-                    "No next scene is available. Add the next scene to Build Settings.");
-                return;
-            }
-
-            m_winTriggered = true;
-
-            string nextScenePath =
-                SceneUtility.GetScenePathByBuildIndex(nextSceneBuildIndex);
-            string nextSceneName = Path.GetFileNameWithoutExtension(nextScenePath);
-
-            NetworkManager.SceneManager.LoadScene(
-                nextSceneName,
-                LoadSceneMode.Single);
+            Debug.Log("The third level has been completed.");
+            return;
         }
+
+        string nextScenePath =
+            SceneUtility.GetScenePathByBuildIndex(nextSceneBuildIndex);
+
+        string nextSceneName =
+            Path.GetFileNameWithoutExtension(nextScenePath);
+
+        NetworkManager.SceneManager.LoadScene(
+            nextSceneName,
+            LoadSceneMode.Single);
+
     } 
     private void CheckAlive()
     {
@@ -238,8 +249,16 @@ public class GameManager : NetworkBehaviour
 
         if (!m_deadPlayers.Add(clientId))
             return;
+
+        CoopRunTracker.Instance.RegisterPlayerDeath(clientId);
+
         // The first player death reveals both permanent buttons.
         m_permButtonsVisible.Value = true;
+    }
+
+    public static bool IsDeadWeight(PlayerRunStats player, PlayerRunStats otherPlayer)
+    {
+        return player.Deaths > otherPlayer.Deaths;
     }
 
     [Rpc(SendTo.Everyone)]
@@ -271,6 +290,8 @@ public class GameManager : NetworkBehaviour
     private IEnumerator RestartLevelAfterDelay()
     {
         yield return new WaitForSeconds(m_restartDelay);
+
+        CoopRunTracker.Instance.RegisterRestart();
 
         if (m_twoPlayerWallTrigger != null)
         {
@@ -323,8 +344,7 @@ public class GameManager : NetworkBehaviour
             clientID,
             out NetworkClient client))
         {
-            Debug.LogWarning(
-                $"Client {clientID} disconnected before spawning.");
+            Debug.LogWarning($"Client {clientID} disconnected before spawning.");
             return;
         }
 
@@ -337,17 +357,16 @@ public class GameManager : NetworkBehaviour
             return;
         }
 
-        NetworkObject playerObject =
-            Instantiate(m_playerPrefab).GetComponent<NetworkObject>();
+        NetworkObject playerObject = Instantiate(m_playerPrefab).GetComponent<NetworkObject>();
 
         if (playerObject == null)
         {
-            Debug.LogError(
-                "Player prefab does not contain a NetworkObject.");
+            Debug.LogError("Player prefab does not contain a NetworkObject.");
             return;
         }
 
         playerObject.SpawnAsPlayerObject(clientID, true);
+        
     }
 
     public void SpawnHead()

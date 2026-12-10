@@ -176,6 +176,9 @@ public class Menu : MonoBehaviour
         if (string.IsNullOrWhiteSpace(enteredName))
             enteredName = $"Player {AuthenticationService.Instance.PlayerId}";
 
+        PlayerPrefs.SetString("PlayerName", enteredName);
+        PlayerPrefs.Save();
+
         await AuthenticationService.Instance.UpdatePlayerNameAsync(enteredName);
     }
 
