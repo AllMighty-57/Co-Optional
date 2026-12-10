@@ -1,60 +1,70 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 public class PathFlicker : MonoBehaviour
 {
-    [SerializeField] private Transform pathRoot;
+    [Header("Flicker Settings")]
     [SerializeField] private Color flickerColor = Color.green;
     [SerializeField] private Color hiddenColor = Color.white;
-    [SerializeField] private float flickerSpeed = 2f;
-    [SerializeField] private float minimumBrightness = 0.35f;
+    [SerializeField] private float visibleDuration = 0.5f;
+    [SerializeField] private float waitBetweenFlickers = 3f;
+
 
     private Renderer[] pathRenderers;
     private Coroutine flickerRoutine;
-    private bool flickering;
+    
+    public bool IsGloballyVisible { get; private set; }
 
     private void Awake()
     {
+        // Finds renderers on this root and all of its children.
         pathRenderers =
-            pathRoot.GetComponentsInChildren<Renderer>(true);
+            GetComponentsInChildren<Renderer>(true);
+
+        if (pathRenderers.Length == 0)
+        {
+            Debug.LogWarning(
+                $"No renderers were found under {name}.",
+                this
+            );
+        }
+
+        
     }
 
     public void BeginFlickering()
     {
-        if (flickering)
+        if (IsGloballyVisible)
             return;
 
-        flickering = true;
+        IsGloballyVisible = true;
         flickerRoutine = StartCoroutine(FlickerRoutine());
     }
 
     private IEnumerator FlickerRoutine()
     {
-        while (flickering)
+        while (IsGloballyVisible)
         {
-            float brightness =
-                Mathf.Lerp(
-                    minimumBrightness,
-                    1f,
-                    (Mathf.Sin(Time.time * flickerSpeed) + 1f) / 2f
-                );
+            // Reveal the entire path.
+            SetPathColor(flickerColor);
 
-            Color currentColor = Color.Lerp(
-                hiddenColor,
-                flickerColor,
-                brightness
-            );
+            yield return new WaitForSeconds(visibleDuration);
 
-            foreach (Renderer pathRenderer in pathRenderers)
-            {
-                if (pathRenderer == null)
-                    continue;
+            // Hide the entire path.
+            SetPathColor(hiddenColor);
 
-                // Creates a material instance local to this client.
-                pathRenderer.material.color = currentColor;
-            }
+            // Wait before revealing it again.
+            yield return new WaitForSeconds(waitBetweenFlickers);
+        }
+    }
 
-            yield return null;
+    private void SetPathColor(Color color)
+    {
+        foreach (Renderer pathRenderer in pathRenderers)
+        {
+            if (pathRenderer != null)
+                pathRenderer.material.color = color;
         }
     }
 }

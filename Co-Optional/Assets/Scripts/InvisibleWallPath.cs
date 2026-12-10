@@ -7,8 +7,9 @@ using UnityEngine;
 public class InvisibleWallPath : MonoBehaviour
 {
     [Header("Path Visual")]
-    [SerializeField] private Transform hiddenPathRoot;
+    [SerializeField] private PathFlicker pathFlicker;
     [SerializeField] private Color revealedColor = Color.green;
+    [SerializeField] private Color hiddenColor = Color.white;
 
     private Renderer[] pathRenderers;
     private readonly HashSet<Collider> localPlayerColliders = new();
@@ -21,9 +22,8 @@ public class InvisibleWallPath : MonoBehaviour
 
         // Includes inactive child objects.
         pathRenderers =
-            hiddenPathRoot.GetComponentsInChildren<Renderer>(true);
-
-        SetPathVisible(false);
+            pathFlicker.GetComponentsInChildren<Renderer>(true);
+                
     }
 
     private void OnTriggerEnter(Collider other)
@@ -61,22 +61,18 @@ public class InvisibleWallPath : MonoBehaviour
 
     private void SetPathVisible(bool visible)
     {
+        // Once the permanent button is activated, the path must
+        // remain visible for everyone.
+        Color pathColor = visible
+        ? revealedColor
+        : hiddenColor;
+
         foreach (Renderer pathRenderer in pathRenderers)
         {
             if (pathRenderer == null)
                 continue;
 
-            pathRenderer.enabled = visible;
-
-            if (visible)
-            {
-                // Creates a material instance for this client.
-                pathRenderer.material.color = revealedColor;
-            }
-            else
-            {
-                pathRenderer.material.color = Color.white;
-            }
+            pathRenderer.material.color = pathColor;
         }
     }
 }

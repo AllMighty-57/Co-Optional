@@ -139,6 +139,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Goal
       objectReference: {fileID: 0}
+    - target: {fileID: 3426199854418779125, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 5703872060544347789, guid: 24f481b6b831daf4bad5886adea742f6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.7149367

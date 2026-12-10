@@ -65,9 +65,10 @@ public class GameManager : NetworkBehaviour
     private bool m_winTriggered;
     private bool m_loseTriggered;
     private bool potentialSoftlock;
-    private readonly HashSet<ulong> m_deadPlayers = new(); 
+    private readonly HashSet<ulong> m_deadPlayers = new();
 
-    private static int incre = 0;
+    [SerializeField]
+    private TwoPlayerWallTrigger m_twoPlayerWallTrigger;
 
     private void FindGrayscaleFeature()
     {
@@ -135,31 +136,48 @@ public class GameManager : NetworkBehaviour
         }
     }
 
-    private void OnPermanentButtonsVisibilityChanged(
-    bool oldValue,
-    bool newValue)
+    private void OnPermanentButtonsVisibilityChanged(bool oldValue, bool newValue)
     {
         PermButtonsActivate(newValue);
     }
 
     private void PermButtonsActivate(bool visible)
-    {
-        if (m_permButtons == null || visible == false)
+    { 
+        if(!visible)
             return;
 
-        foreach (GameObject button in m_permButtons)
+        if (m_permButtons == null || m_permButtonSpawnPoints == null)
         {
-            if (button != null || m_permButtonSpawnPoints != null)
-            {
-                button.transform.SetPositionAndRotation(
-                    m_permButtonSpawnPoints[incre].position,
-                    m_permButtonSpawnPoints[incre].rotation
-                );
-
-                incre++;
-            }
+            Debug.LogError(
+                "Permanent buttons or permanent-button spawn points are not assigned.");
+            return;
         }
-               
+
+        if (m_permButtons.Length != m_permButtonSpawnPoints.Length)
+        {
+            Debug.LogWarning(
+                $"Permanent button count ({m_permButtons.Length}) does not match " +
+                $"spawn-point count ({m_permButtonSpawnPoints.Length}). " +
+                "Only matching entries will be positioned.");
+        }
+
+        int buttonCount = Mathf.Min(
+            m_permButtons.Length,
+            m_permButtonSpawnPoints.Length);
+
+        for (int i = 0; i < buttonCount; i++)
+        {
+            GameObject button = m_permButtons[i];
+            Transform spawnPoint = m_permButtonSpawnPoints[i];
+
+            if (button == null || spawnPoint == null)
+                continue;
+
+            button.transform.SetPositionAndRotation(
+                spawnPoint.position,
+                spawnPoint.rotation);
+        }
+
     }
 
     private void CheckWinCondition()
@@ -210,7 +228,6 @@ public class GameManager : NetworkBehaviour
         m_loseTriggered = true;
         BeginLoseSequenceClientRpc();
         StartCoroutine(RestartLevelAfterDelay());
-
     }
 
 
@@ -254,6 +271,11 @@ public class GameManager : NetworkBehaviour
     private IEnumerator RestartLevelAfterDelay()
     {
         yield return new WaitForSeconds(m_restartDelay);
+
+        if (m_twoPlayerWallTrigger != null)
+        {
+            m_twoPlayerWallTrigger.DespawnWallServer();
+        }
 
         NetworkManager.SceneManager.LoadScene(
             SceneManager.GetActiveScene().name,

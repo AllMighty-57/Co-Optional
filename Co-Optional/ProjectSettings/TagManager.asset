@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Crate
   - Toggle
+  - Death
   layers:
   - Default
   - TransparentFX

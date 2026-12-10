@@ -100,7 +100,7 @@ public class PlayerController : NetworkBehaviour
         m_isDead.OnValueChanged += HandleDeathStateChanged;
         
         if (IsServer && m_fallenOff != null)
-            m_fallenOff.OnFallen += HandlePlayerFell;
+            m_fallenOff.OnFallen += HandlePlayerDeath;
 
         HandleItemOnJoin();
         HandleDeathStateChanged(false, m_isDead.Value);
@@ -112,7 +112,7 @@ public class PlayerController : NetworkBehaviour
         }
     }
 
-    private void HandlePlayerFell()
+    private void HandlePlayerDeath()
     {
         if (!IsServer || m_isDead.Value)
             return;
@@ -131,6 +131,21 @@ public class PlayerController : NetworkBehaviour
         }
 
         TriggerDeathCameraShakeClientRpc(OwnerClientId);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!IsServer || m_isDead.Value)
+            return;
+
+        bool enteredDeathObject =
+            other.CompareTag("Death") ||
+            other.transform.root.CompareTag("Death");
+
+        if (enteredDeathObject)
+        {
+            HandlePlayerDeath();
+        }
     }
 
     [Rpc(SendTo.Everyone)]
@@ -294,7 +309,7 @@ public class PlayerController : NetworkBehaviour
         m_isDead.OnValueChanged -= HandleDeathStateChanged;
 
         if (IsServer && m_fallenOff != null)
-            m_fallenOff.OnFallen -= HandlePlayerFell;
+            m_fallenOff.OnFallen -= HandlePlayerDeath;
 
         if (IsServer)
             DropCurrentItem();

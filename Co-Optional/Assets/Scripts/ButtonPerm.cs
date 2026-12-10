@@ -52,23 +52,14 @@ public class ButtonPerm : NetworkBehaviour
 
     private void ApplyButtonState(bool isActivated)
     {
-        GameObject findButton = GameObject.FindWithTag("Toggle");
-        ButtonToggle toggleButton = findButton == null
-            ? null
-            : findButton.GetComponent<ButtonToggle>();
+        
 
         if (m_buttonDepressed != null)
             m_buttonDepressed.SetEnabled(isActivated);
 
         if (m_buttonNormal != null)
             m_buttonNormal.SetEnabled(!isActivated);
-
-        if (toggleButton != null)
-        {
-            // Prevent the normal button from changing the door state.
-            toggleButton.permActivated = isActivated;
-        }
-
+        
         SetActivatedObject(isActivated);
     }
 
@@ -80,14 +71,29 @@ public class ButtonPerm : NetworkBehaviour
         switch (m_activationType)
         {
             case ButtonActivationType.Animator:
+                GameObject findButton = GameObject.FindWithTag("Toggle");
+                ButtonToggle toggleButton = findButton == null
+                    ? null
+                    : findButton.GetComponent<ButtonToggle>();
+
                 Animator animator = m_activatedObject.GetComponent<Animator>();
+
                 if (animator != null)
                 {
                     animator.SetBool("Button_down", isActivated);
                 }
+                
+                if (toggleButton != null)
+                {
+                    // Prevent the normal button from changing the door state.
+                    toggleButton.permActivated = isActivated; 
+
+                    Debug.Log($"ButtonPerm: Setting permActivated to {isActivated} on ButtonToggle.");
+                }
                 break; 
 
             case ButtonActivationType.Path:
+                
                 PathFlicker pathFlicker = m_activatedObject.GetComponent<PathFlicker>();
                 if (pathFlicker != null)
                 {
